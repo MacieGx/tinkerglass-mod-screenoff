@@ -1,0 +1,40 @@
+{
+  "$comment": "The screenoff mod's own values. docs/mods.md \"A mod's own contract\". Symbols are exports of DJI's UI library (libew_gls.so), the same names on both platforms as far as known. zv902 = Goggles 3 fw 01.00.1600, zv300 = Goggles N3 fw 01.00.0900.",
+  "idle": {
+    "$comment": "DJI's idle manager. zv902: all names read in the library, states seen in its log. zv300: object, class, get_state, busy and the states 0, 1 and 3 are verified on build 29024 by the analog mod's port; set_state is not (without it the mod sees a wake by polling only).",
+    "auto_object": "EwGetAutoObject",
+    "object": "DuPowerManagementgIdleManager",
+    "class": "__vmt_DuPowerManagementIdleManager",
+    "set_state": "DuPowerManagementIdleManager_OnSetState",
+    "get_state": "MxPowerManagementIdleManager_OnGetState",
+    "has_reason": "MxPowerManagementIdleManager_Busy",
+    "state_active": 0,
+    "state_screensaver": 1,
+    "state_busy": 3
+  },
+  "light": {
+    "$comment": "DJI's own switch for the display's light: its UI sends 2 when the goggles are taken off and 3 when they are put on. zv902: in its log 2 is 'setting backlight off' and brightness register 0, 3 is 'setting backlight on' and the register's old value; nothing is stored. zv300: names and values assumed equal, not verified.",
+    "object": "DeviceDisplaygBackLightControl",
+    "class": "__vmt_DeviceDisplayBackLightControl",
+    "set_mode": "DeviceDisplayBackLightControl_OnSetMode",
+    "off": { "zv902": 2, "zv300": 2 },
+    "on": { "zv902": 3, "zv300": 3 }
+  },
+  "aircraft": {
+    "$comment": "DJI's OSD summary: is an aircraft connected? zv300: not verified.",
+    "object": "DuOSDgCommonStatus",
+    "class": "__vmt_DuOSDCommonStatus",
+    "connected": "DuOSDCommonStatus_OnGetIsUavConnectedProp"
+  },
+  "proximity": {
+    "$comment": "Are the goggles off the head? Optional: only keeps the mod from lighting a display that DJI switched off. zv300: not verified.",
+    "object": "DeviceSYSModegProximity",
+    "class": "__vmt_DeviceSYSModeProximity",
+    "away": "DeviceSYSModeProximity_OnGetAway"
+  },
+  "timing": {
+    "$comment": "poll_ms: how often the worker looks. settle_ms: after the UI's first frame, before the mod touches anything.",
+    "poll_ms": 500,
+    "settle_ms": 5000
+  }
+}
