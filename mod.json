@@ -1,0 +1,40 @@
+{
+  "schema": 3,
+  "sdk": "^1.5.0",
+  "id": "screenoff",
+  "name": "Screen off",
+  "version": "0.1.0",
+  "summary": "Switches the display off when DJI's screensaver starts; any button brings it back.",
+  "description": "A development aid for goggles that lie on the bench for hours: when DJI's screensaver starts, the display's backlight goes off the way DJI's own UI does it when the goggles are taken off. Any button press, a video, an aircraft or an app's picture brings it back. Off until you turn it on in the settings; until then it only logs what it would do. Not yet tested on goggles.",
+  "authors": [{ "name": "MacieGx", "github": "https://github.com/MacieGx" }],
+  "license": "AGPL-3.0-or-later",
+  "platforms": { "zv300": "1.0.900", "zv902": "1.0.1600" },
+  "requires": { "core.display": "^1.1.0" },
+  "default": false,
+  "maturity": "alpha",
+  "capabilities": [
+    "switches the display's backlight off while DJI's screensaver is on, and on again afterwards",
+    "watches the state of DJI's idle manager"
+  ],
+  "build": { "preload": { "src": ["screenoff.c"] } },
+  "config": {
+    "enabled": {
+      "type": "bool",
+      "label": "Switch the display off",
+      "default": false,
+      "live": true,
+      "help": "When DJI's screensaver starts (after 30 s without a press). Off: the mod only logs what it would do."
+    },
+    "limit": {
+      "type": "int",
+      "label": "Light up again after",
+      "unit": " s",
+      "default": 0,
+      "min": 0,
+      "max": 600,
+      "step": 10,
+      "live": true,
+      "help": "0: stays dark until a press. Any other value is a safety net for a first test."
+    }
+  }
+}
