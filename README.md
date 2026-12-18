@@ -4,8 +4,10 @@ A [tinkerglass](https://github.com/tinkerglass-org/tinkerglass) mod for goggles 
 hours: when DJI's screensaver starts (30 s without a press), the display goes off instead. Any button
 brings it back.
 
-**Alpha: nothing here has run on goggles yet.** It is built for the Goggles N3 (`zv300`, firmware
-01.00.0900) and comes along for the Goggles 3 (`zv902`, 01.00.1600), where its parts were studied.
+**Alpha.** Tried on one Goggles N3 (`zv300`, firmware 01.00.0900, 2026-12-18): the display goes dark with
+the screensaver and a button brings it back. Not checked there: every button, hours in the dark, and that
+it stays lit with a video or an aircraft. It also builds for the Goggles 3 (`zv902`, 01.00.1600), where it
+has never run.
 After an install the mod only *logs* what it would do, until you turn on **Switch the display off**.
 
 | Setting | Default | |
@@ -64,10 +66,10 @@ saving. How much that is in watts has not been measured. Radio, processor and fa
 |---|---|---|
 | idle manager: object, state, states 0 / 1 / 3 | seen on hardware | seen on hardware (the analog mod's port) |
 | its state change can be interposed | read in the library | not known; polling covers it |
-| the switch's name, 2 = off, 3 = on | seen in DJI's log, register 0 and back | **assumed the same** |
+| the switch's name, 2 = off, 3 = on | seen in DJI's log, register 0 and back | the same: works on hardware, and DJI's own code passes the same values |
 | a new `dji_glasses` starts lit by itself | seen in DJI's log for several starts, not for all | not known |
 | the first press goes to the screensaver only | read in the library | not known |
-| this mod | host tests only | host tests only |
+| this mod | host tests only | display off and a button press tried on hardware |
 
 ## Build and test
 

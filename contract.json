@@ -13,7 +13,7 @@
     "state_busy": 3
   },
   "light": {
-    "$comment": "DJI's own switch for the display's light: its UI sends 2 when the goggles are taken off and 3 when they are put on. zv902: in its log 2 is 'setting backlight off' and brightness register 0, 3 is 'setting backlight on' and the register's old value; nothing is stored. zv300: names and values assumed equal, not verified.",
+    "$comment": "DJI's own switch for the display's light: its UI sends 2 when the goggles are taken off and 3 when they are put on. zv902: in its log 2 is 'setting backlight off' and brightness register 0, 3 is 'setting backlight on' and the register's old value; nothing is stored. zv300: the same names and values, off and on work on hardware (01.00.0900).",
     "object": "DeviceDisplaygBackLightControl",
     "class": "__vmt_DeviceDisplayBackLightControl",
     "set_mode": "DeviceDisplayBackLightControl_OnSetMode",
